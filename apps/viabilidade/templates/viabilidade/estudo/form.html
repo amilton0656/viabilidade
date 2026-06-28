@@ -1,0 +1,114 @@
+{% extends "viabilidade/base.html" %}
+{% block title %}{{ titulo }}{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h4 class="mb-0">{{ titulo }}</h4>
+  <a href="{% url 'viabilidade:estudo_list' %}" class="btn btn-sm btn-outline-secondary">Voltar</a>
+</div>
+
+<form method="post">
+{% csrf_token %}
+
+<!-- Identificação -->
+<div class="card mb-3">
+  <div class="card-header bg-white fw-semibold">Identificação</div>
+  <div class="card-body row g-3">
+    <div class="col-md-5">
+      <label class="form-label">Empreendimento</label>{{ form.empreendimento }}
+      {{ form.empreendimento.errors }}
+    </div>
+    <div class="col-md-5">
+      <label class="form-label">Planilha</label>{{ form.planilha }}{{ form.planilha.errors }}
+    </div>
+    <div class="col-md-2">
+      <label class="form-label">Data Base</label>{{ form.dt_base }}{{ form.dt_base.errors }}
+    </div>
+  </div>
+</div>
+
+<!-- Preços e Receitas -->
+<div class="card mb-3">
+  <div class="card-header bg-white fw-semibold">Preços / Receitas</div>
+  <div class="card-body row g-3">
+    <div class="col-md-3"><label class="form-label">Tipo Preço</label>{{ form.tipo_preco_venda }}</div>
+    <div class="col-md-3"><label class="form-label">Tipo Receita</label>{{ form.receita_tipo }}</div>
+    <div class="col-md-3"><label class="form-label">Área Real Total (m²)</label>{{ form.area_real_total }}</div>
+    <div class="col-md-3"><label class="form-label">Área Privativa Total (m²)</label>{{ form.area_priv_total }}</div>
+    <div class="col-md-3"><label class="form-label">Preço Sim. 1 (R$/m²)</label>{{ form.simulacao_preco01_m2 }}</div>
+    <div class="col-md-3"><label class="form-label">Preço Sim. 2 (R$/m²)</label>{{ form.simulacao_preco02_m2 }}</div>
+    <div class="col-md-3"><label class="form-label">Preço Sim. 3 (R$/m²)</label>{{ form.simulacao_preco03_m2 }}</div>
+    <div class="col-md-3"><label class="form-label">Preço Sim. 4 (R$/m²)</label>{{ form.simulacao_preco04_m2 }}</div>
+    <div class="col-md-3"><label class="form-label">Participação Investidor (%)</label>{{ form.investidor_partic }}</div>
+    <div class="col-md-3"><label class="form-label">Margem Negocial (%)</label>{{ form.margem_negocial }}</div>
+  </div>
+</div>
+
+<!-- Construção -->
+<div class="card mb-3">
+  <div class="card-header bg-white fw-semibold">Construção</div>
+  <div class="card-body row g-3">
+    <div class="col-md-3"><label class="form-label">Início (mês)</label>{{ form.inicio_construcao }}</div>
+    <div class="col-md-3"><label class="form-label">Duração (meses)</label>{{ form.tempo_construcao }}</div>
+    <div class="col-md-3"><label class="form-label">Pré-lançamento (mês)</label>{{ form.pre_lancamento }}</div>
+    <div class="col-md-3"><label class="form-label">Lançamento (mês)</label>{{ form.lancamento }}</div>
+    <div class="col-md-3"><label class="form-label">Custo/m² Padrão</label>{{ form.custo_m2_valor }}</div>
+    <div class="col-md-3"><label class="form-label">Tipo Custo/m²</label>{{ form.custo_m2_tipo }}</div>
+    <div class="col-md-3"><label class="form-label">Área Equiv. (%)</label>{{ form.area_equivalente_perc }}</div>
+    <div class="col-md-3"><label class="form-label">Área Permutada (m²)</label>{{ form.area_permutada }}</div>
+  </div>
+</div>
+
+<!-- Custos -->
+<div class="card mb-3">
+  <div class="card-header bg-white fw-semibold">Custos (%)</div>
+  <div class="card-body row g-3">
+    <div class="col-md-2"><label class="form-label">ITBI</label>{{ form.perc_itbi }}</div>
+    <div class="col-md-2"><label class="form-label">Despesas</label>{{ form.perc_despesas }}</div>
+    <div class="col-md-2"><label class="form-label">Marketing</label>{{ form.perc_marketing }}</div>
+    <div class="col-md-2"><label class="form-label">Corretagem</label>{{ form.perc_corretagem }}</div>
+    <div class="col-md-2"><label class="form-label">Impostos</label>{{ form.perc_impostos }}</div>
+    <div class="col-md-2"><label class="form-label">Assistência</label>{{ form.perc_assistencia }}</div>
+    <div class="col-md-3"><label class="form-label">Taxa Adm (R$)</label>{{ form.perc_tx_adm }}</div>
+  </div>
+</div>
+
+<!-- Terreno -->
+<div class="card mb-3">
+  <div class="card-header bg-white fw-semibold">Terreno</div>
+  <div class="card-body row g-3">
+    <div class="col-md-2"><label class="form-label">Área (m²)</label>{{ form.terreno_area }}</div>
+    <div class="col-md-2"><label class="form-label">Valor (R$)</label>{{ form.terreno_valor }}</div>
+    <div class="col-md-2"><label class="form-label">Custo (R$)</label>{{ form.cu_terreno_valor }}</div>
+    <div class="col-md-2"><label class="form-label">Desembolso (R$)</label>{{ form.cu_terreno_desemb }}</div>
+    <div class="col-md-2"><label class="form-label">Corretagem (R$)</label>{{ form.cu_terreno_cor }}</div>
+  </div>
+</div>
+
+<!-- Financiamento -->
+<div class="card mb-3">
+  <div class="card-header bg-white fw-semibold">Financiamento (taxas anuais %)</div>
+  <div class="card-body row g-3">
+    <div class="col-md-2">
+      <label class="form-label d-flex gap-2 align-items-center">{{ form.tx_vp_ck }} VP</label>{{ form.tx_vp }}
+    </div>
+    <div class="col-md-2">
+      <label class="form-label d-flex gap-2 align-items-center">{{ form.tx_securitizacao_ck }} Securitização</label>{{ form.tx_securitizacao }}
+    </div>
+    <div class="col-md-2">
+      <label class="form-label d-flex gap-2 align-items-center">{{ form.tx_financ_cliente_ck }} Fin. Cliente</label>{{ form.tx_financ_cliente }}
+    </div>
+    <div class="col-md-2">
+      <label class="form-label d-flex gap-2 align-items-center">{{ form.tx_financ_producao_ck }} Fin. Produção</label>{{ form.tx_financ_producao }}
+    </div>
+    <div class="col-md-2">
+      <label class="form-label d-flex gap-2 align-items-center">{{ form.tx_cap_giro_ck }} Cap. Giro</label>{{ form.tx_cap_giro }}
+    </div>
+  </div>
+</div>
+
+<div class="d-flex gap-2">
+  <button type="submit" class="btn btn-primary">Salvar</button>
+  <a href="{% url 'viabilidade:estudo_list' %}" class="btn btn-secondary">Cancelar</a>
+</div>
+</form>
+{% endblock %}
